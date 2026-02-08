@@ -1,0 +1,51 @@
+nul
+NUL
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Runtime logs
+*.log
+logs/
+
+# Audio / transcription artifacts (can contain personal data)
+recordings/
+outputs/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.wma
+*.aac
+*.txt
+
+# Keep documentation text files tracked
+!README.md
+!AGENTS.md
+!gitcommit_checklist.md

@@ -1,0 +1,30 @@
+[project]
+name = "realtimestt-voice"
+version = "0.1.0"
+description = "Voice-to-Text System Tray Recorder with RealtimeSTT"
+requires-python = ">=3.12, <3.13"
+dependencies = [
+    "RealtimeSTT>=0.3.7",
+    "torch>=2.7.0",
+    "torchaudio>=2.7.0",
+    "pystray>=0.19.5",
+    "Pillow>=10.0.0",
+    "keyboard>=0.13.5",
+    "PyAutoGUI>=0.9.54",
+    "pyperclip>=1.9.0",
+    "requests>=2.32.5",
+]
+
+# ── PyTorch CUDA 12.8 Index (Blackwell sm_120 지원) ──────
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu128" },
+]
+torchaudio = [
+    { index = "pytorch-cu128" },
+]
