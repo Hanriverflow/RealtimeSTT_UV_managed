@@ -17,12 +17,9 @@ Windows 11 system tray voice-to-text app using `RealtimeSTT` and `faster-whisper
 ## Key files
 
 - `realtimestt.py`: main tray app (current version)
-- `realtimestt_v0.1.py`: backup of previous tray app
 - `realtimestt.bat`: quick launcher for auto mode
 - `transcribe_file.py`: improved audio file transcriber CLI
-- `transcribe_file_v0.1.py`: backup of previous transcriber
 - `pyproject.toml`: dependency and `uv` index configuration
-- `gitcommit_checklist.md`: safe GitHub upload checklist
 - `AGENTS.md`: coding-agent guidance
 
 ## Requirements
@@ -35,8 +32,8 @@ Windows 11 system tray voice-to-text app using `RealtimeSTT` and `faster-whisper
 ## Quick start
 
 ```bash
-git clone <YOUR_REPO_URL>
-cd realtimestt
+git clone https://github.com/Hanriverflow/RealtimeSTT_UV_managed.git
+cd RealtimeSTT_UV_managed
 uv python install 3.12
 uv sync
 uv run python realtimestt.py
@@ -57,22 +54,13 @@ Hotkeys:
 
 ## Batch launcher (`realtimestt.bat`)
 
-Run auto mode quickly:
+The committed batch file contains a machine-specific working directory. It is not a portable installer or launcher. Prefer running this from the cloned repository root:
 
-```bat
-realtimestt.bat
-```
-
-Current file:
-
-```bat
-@echo off
-chcp 65001 >nul
-cd /d "C:\Code\realtimestt"
+```powershell
 uv run python realtimestt.py -m auto
 ```
 
-On another PC, change the `cd /d` path to your local repository path.
+If you use the batch file, first edit its `cd /d` line to your own local repository path. This documentation change does not modify the batch file.
 
 ## Audio file transcription (`transcribe_file.py`)
 
@@ -196,14 +184,8 @@ git restore pyproject.toml uv.lock realtimestt.py transcribe_file.py
 uv sync --frozen
 ```
 
-## Tests and quality commands
+## Validation status
 
-```bash
-uv run pytest
-uv run pytest tests/test_module.py::test_function -v
-uv run ruff check .
-uv run ruff format .
-```
+This repository does not include a `tests/` directory or the previously illustrated test module. `pytest` and `ruff` are not declared in `pyproject.toml`; no test or lint pass is claimed here.
 
-Note: test/lint setup may be minimal depending on your current branch.
-
+The audio filenames above are examples: supply your own local audio file. No sample audio or installer is included. Runtime, microphone, hotkey and GPU behavior must be checked on your own Windows environment.
