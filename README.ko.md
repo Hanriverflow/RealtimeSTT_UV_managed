@@ -17,12 +17,9 @@
 ## 주요 파일
 
 - `realtimestt.py`: 현재 메인 트레이 앱
-- `realtimestt_v0.1.py`: 이전 버전 백업
 - `realtimestt.bat`: 자동 감지 모드 빠른 실행 배치
 - `transcribe_file.py`: 개선된 파일 전사 CLI
-- `transcribe_file_v0.1.py`: 이전 전사 스크립트 백업
 - `pyproject.toml`: 의존성 및 `uv` 인덱스 설정
-- `gitcommit_checklist.md`: GitHub 업로드 전 점검표
 - `AGENTS.md`: 코딩 에이전트 작업 가이드
 
 ## 요구 사항
@@ -35,8 +32,8 @@
 ## 빠른 시작
 
 ```bash
-git clone <YOUR_REPO_URL>
-cd realtimestt
+git clone https://github.com/Hanriverflow/RealtimeSTT_UV_managed.git
+cd RealtimeSTT_UV_managed
 uv python install 3.12
 uv sync
 uv run python realtimestt.py
@@ -57,22 +54,13 @@ uv run python realtimestt.py -m realtime
 
 ## 배치 파일 실행 (`realtimestt.bat`)
 
-자동 감지 모드를 빠르게 실행:
+현재 배치 파일에는 특정 PC의 작업 경로가 들어 있습니다. 범용 설치 프로그램이나 경로 독립 실행기가 아니므로, 클론한 저장소 루트에서 다음 명령으로 실행하는 방식을 권장합니다.
 
-```bat
-realtimestt.bat
-```
-
-현재 파일 내용:
-
-```bat
-@echo off
-chcp 65001 >nul
-cd /d "C:\Code\realtimestt"
+```powershell
 uv run python realtimestt.py -m auto
 ```
 
-다른 PC에서는 `cd /d` 경로를 로컬 경로로 변경하세요.
+배치 파일을 사용하려면 먼저 `cd /d` 행을 본인의 로컬 저장소 경로로 수정하세요. 이번 문서 수정은 배치 파일의 동작을 변경하지 않습니다.
 
 ## 오디오 파일 전사 (`transcribe_file.py`)
 
@@ -197,15 +185,8 @@ git restore pyproject.toml uv.lock realtimestt.py transcribe_file.py
 uv sync --frozen
 ```
 
-## 테스트/품질 명령
+## 검증 상태
 
-```bash
-uv run pytest
-uv run pytest tests/test_module.py::test_function -v
-uv run ruff check .
-uv run ruff format .
-```
+현재 저장소에는 `tests/` 디렉터리와 기존 예제의 테스트 모듈이 없습니다. `pytest`와 `ruff`는 `pyproject.toml`에 선언되어 있지 않으며, 여기서는 테스트나 린트 통과를 주장하지 않습니다.
 
-브랜치에 따라 테스트/린트 구성은 최소 상태일 수 있습니다.
-
-
+위 오디오 파일명은 예시이므로 본인의 로컬 파일로 바꾸세요. 샘플 오디오와 설치 프로그램은 포함되어 있지 않습니다. 실행, 마이크, 단축키 및 GPU 동작은 본인의 Windows 환경에서 확인해야 합니다.
